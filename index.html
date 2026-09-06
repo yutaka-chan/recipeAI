@@ -11,5 +11,308 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- ======================== Header ======================== -->
+    <header class="header">
+      <div class="header__container">
+        <h1 class="header__title">recipeAI</h1>
+        <p class="header__subtitle">AIと一緒に、今日のご飯を決めよう</p>
+      </div>
+    </header>
+
+    <!-- ======================== Main App ======================== -->
+    <main class="app">
+      <!-- Left Side: Chat Area -->
+      <section class="chat-section">
+        <div class="chat-section__header">
+          <h2 class="chat-section__title">相談する</h2>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div class="chat-messages">
+          <!-- Sample User Message -->
+          <div class="message message--user">
+            <div class="message__content">
+              鶏肉とキャベツがあります。簡単な料理を考えてください。
+            </div>
+          </div>
+
+          <!-- Sample AI Message -->
+          <div class="message message--ai">
+            <div class="message__content">
+              かしこまりました。鶏肉とキャベツを使った簡単な料理として、以下の3つをおすすめします：
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input Area -->
+        <div class="chat-input-area">
+          <form class="chat-form">
+            <input
+              type="text"
+              class="chat-form__input"
+              placeholder="料理について相談してください..."
+              aria-label="メッセージ入力"
+            />
+            <button type="submit" class="chat-form__submit">送信</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Side: Recipe Cards Area -->
+      <section class="recipe-section">
+        <div class="recipe-section__header">
+          <h2 class="recipe-section__title">比較する</h2>
+          <p class="recipe-section__condition">条件：鶏肉、キャベツ、簡単、15分程度</p>
+        </div>
+
+        <!-- Recipe Cards Container (Horizontal Scrollable) -->
+        <div class="recipe-cards-container">
+          <!-- Recipe Card 1 -->
+          <article class="recipe-card">
+            <div class="recipe-card__header">
+              <h3 class="recipe-card__title">親子丼</h3>
+            </div>
+
+            <div class="recipe-card__meta">
+              <div class="recipe-card__meta-item">
+                <span class="recipe-card__meta-label">調理時間</span>
+                <span class="recipe-card__meta-value">15分</span>
+              </div>
+              <div class="recipe-card__meta-item">
+                <span class="recipe-card__meta-label">難易度</span>
+                <span class="recipe-card__meta-value">★★☆☆☆</span>
+              </div>
+            </div>
+
+            <div class="recipe-card__ingredients">
+              <h4 class="recipe-card__section-title">材料</h4>
+              <ul class="recipe-card__ingredient-list">
+                <li>鶏もも肉 150g</li>
+                <li>キャベツ 1/4個</li>
+                <li>卵 2個</li>
+              </ul>
+            </div>
+
+            <div class="recipe-card__steps">
+              <h4 class="recipe-card__section-title">手順</h4>
+              <ol class="recipe-card__step-list">
+                <li>鶏肉を一口大に切る</li>
+                <li>キャベツを食べやすい大きさに切る</li>
+                <li>フライパンで炒める</li>
+              </ol>
+            </div>
+
+            <div class="recipe-card__point">
+              <p class="recipe-card__point-label">Point!</p>
+              <p class="recipe-card__point-text">
+                調理時間が短く、手持ちの材料も無駄なく使えるため、今回の条件にぴったりです。
+              </p>
+            </div>
+
+            <button class="recipe-card__button recipe-card__button--detail" data-recipe-id="1">
+              詳細を見る
+            </button>
+          </article>
+
+          <!-- Recipe Card 2 -->
+          <article class="recipe-card">
+            <div class="recipe-card__header">
+              <h3 class="recipe-card__title">鶏キャベツ味噌炒め</h3>
+            </div>
+
+            <div class="recipe-card__meta">
+              <div class="recipe-card__meta-item">
+                <span class="recipe-card__meta-label">調理時間</span>
+                <span class="recipe-card__meta-value">12分</span>
+              </div>
+              <div class="recipe-card__meta-item">
+                <span class="recipe-card__meta-label">難易度</span>
+                <span class="recipe-card__meta-value">★☆☆☆☆</span>
+              </div>
+            </div>
+
+            <div class="recipe-card__ingredients">
+              <h4 class="recipe-card__section-title">材料</h4>
+              <ul class="recipe-card__ingredient-list">
+                <li>鶏もも肉 150g</li>
+                <li>キャベツ 1/3個</li>
+                <li>味噌 大さじ1</li>
+              </ul>
+            </div>
+
+            <div class="recipe-card__steps">
+              <h4 class="recipe-card__section-title">手順</h4>
+              <ol class="recipe-card__step-list">
+                <li>切る</li>
+                <li>炒める</li>
+                <li>調味料を加える</li>
+              </ol>
+            </div>
+
+            <div class="recipe-card__point">
+              <p class="recipe-card__point-label">Point!</p>
+              <p class="recipe-card__point-text">
+                手順が少なく、料理初心者にも作りやすいためおすすめです。
+              </p>
+            </div>
+
+            <button class="recipe-card__button recipe-card__button--detail" data-recipe-id="2">
+              詳細を見る
+            </button>
+          </article>
+
+          <!-- Recipe Card 3 -->
+          <article class="recipe-card">
+            <div class="recipe-card__header">
+              <h3 class="recipe-card__title">鶏とキャベツのピリ辛スープ</h3>
+            </div>
+
+            <div class="recipe-card__meta">
+              <div class="recipe-card__meta-item">
+                <span class="recipe-card__meta-label">調理時間</span>
+                <span class="recipe-card__meta-value">20分</span>
+              </div>
+              <div class="recipe-card__meta-item">
+                <span class="recipe-card__meta-label">難易度</span>
+                <span class="recipe-card__meta-value">★★★☆☆</span>
+              </div>
+            </div>
+
+            <div class="recipe-card__ingredients">
+              <h4 class="recipe-card__section-title">材料</h4>
+              <ul class="recipe-card__ingredient-list">
+                <li>鶏もも肉 150g</li>
+                <li>キャベツ 1/4個</li>
+                <li>スープの素</li>
+              </ul>
+            </div>
+
+            <div class="recipe-card__steps">
+              <h4 class="recipe-card__section-title">手順</h4>
+              <ol class="recipe-card__step-list">
+                <li>材料を切る</li>
+                <li>スープを作る</li>
+                <li>具材を入れる</li>
+              </ol>
+            </div>
+
+            <div class="recipe-card__point">
+              <p class="recipe-card__point-label">Point!</p>
+              <p class="recipe-card__point-text">
+                スープは栄養がたっぷり。野菜をしっかり取りたいときにおすすめです。
+              </p>
+            </div>
+
+            <button class="recipe-card__button recipe-card__button--detail" data-recipe-id="3">
+              詳細を見る
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================== Recipe Detail Modal ======================== -->
+    <div class="detail-modal" id="detailModal" style="display: none;">
+      <div class="detail-modal__content">
+        <button class="detail-modal__close" aria-label="詳細を閉じる">&times;</button>
+
+        <article class="recipe-detail">
+          <div class="recipe-detail__header">
+            <h2 class="recipe-detail__title">親子丼</h2>
+            <p class="recipe-detail__description">卵とじでふんわり、食べやすい親子丼です</p>
+          </div>
+
+          <!-- Basic Info -->
+          <section class="recipe-detail__section">
+            <h3 class="recipe-detail__section-title">基本情報</h3>
+            <dl class="recipe-detail__info-list">
+              <div class="recipe-detail__info-item">
+                <dt class="recipe-detail__info-label">調理時間</dt>
+                <dd class="recipe-detail__info-value">15分</dd>
+              </div>
+              <div class="recipe-detail__info-item">
+                <dt class="recipe-detail__info-label">難易度</dt>
+                <dd class="recipe-detail__info-value">★★☆☆☆ (やや簡単)</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Ingredients -->
+          <section class="recipe-detail__section">
+            <h3 class="recipe-detail__section-title">材料</h3>
+
+            <div class="recipe-detail__ingredients-category">
+              <h4 class="recipe-detail__ingredients-category-title">手持ち食材</h4>
+              <ul class="recipe-detail__ingredient-list">
+                <li class="recipe-detail__ingredient-item">鶏もも肉 150g</li>
+                <li class="recipe-detail__ingredient-item">キャベツ 1/4個</li>
+                <li class="recipe-detail__ingredient-item">卵 2個</li>
+              </ul>
+            </div>
+
+            <div class="recipe-detail__ingredients-category">
+              <h4 class="recipe-detail__ingredients-category-title">足りない食材</h4>
+              <ul class="recipe-detail__ingredient-list">
+                <li class="recipe-detail__ingredient-item">味噌 大さじ1</li>
+                <li class="recipe-detail__ingredient-item">みりん 大さじ1</li>
+                <li class="recipe-detail__ingredient-item">醤油 小さじ1</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Steps -->
+          <section class="recipe-detail__section">
+            <h3 class="recipe-detail__section-title">調理手順</h3>
+            <ol class="recipe-detail__step-list">
+              <li class="recipe-detail__step-item">
+                <span class="recipe-detail__step-number">①</span>
+                <span class="recipe-detail__step-text">鶏もも肉を一口大に切る。</span>
+              </li>
+              <li class="recipe-detail__step-item">
+                <span class="recipe-detail__step-number">②</span>
+                <span class="recipe-detail__step-text">キャベツを食べやすい大きさに切る。</span>
+              </li>
+              <li class="recipe-detail__step-item">
+                <span class="recipe-detail__step-number">③</span>
+                <span class="recipe-detail__step-text">フライパンに油を熱し、鶏肉を炒める。</span>
+              </li>
+              <li class="recipe-detail__step-item">
+                <span class="recipe-detail__step-number">④</span>
+                <span class="recipe-detail__step-text">炒めた鶏肉に味噌、みりん、醤油を加えて混ぜる。</span>
+              </li>
+              <li class="recipe-detail__step-item">
+                <span class="recipe-detail__step-number">⑤</span>
+                <span class="recipe-detail__step-text">別の鍋でご飯を温め、器に盛る。</span>
+              </li>
+              <li class="recipe-detail__step-item">
+                <span class="recipe-detail__step-number">⑥</span>
+                <span class="recipe-detail__step-text">ご飯の上に炒めた具をのせ、卵をかけて完成。</span>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Recommendation Reason -->
+          <section class="recipe-detail__section">
+            <h3 class="recipe-detail__section-title">このレシピがおすすめの理由</h3>
+            <p class="recipe-detail__point">
+              調理時間が短く、手持ちの材料も無駄なく使えるため、今回の条件にぴったりです。また、手順が少なく、料理初心者にも作りやすいためおすすめです。
+            </p>
+          </section>
+
+          <!-- Consideration Conditions -->
+          <section class="recipe-detail__section">
+            <h3 class="recipe-detail__section-title">今回の検討条件</h3>
+            <ul class="recipe-detail__condition-list">
+              <li class="recipe-detail__condition-item">鶏肉を使用する</li>
+              <li class="recipe-detail__condition-item">キャベツを使用する</li>
+              <li class="recipe-detail__condition-item">15分程度で作れる</li>
+              <li class="recipe-detail__condition-item">簡単に作れるもの</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
   </body>
 </html>
